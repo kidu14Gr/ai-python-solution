@@ -26,14 +26,30 @@ class Client:
         if headers is None:
             headers = {}
 
+        # if api:
+        #     if not self.oauth2_token or (
+        #         isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
+        #     ):
+        #         self.refresh_oauth2()
+
+        #     if isinstance(self.oauth2_token, OAuth2Token):
+        #         headers["Authorization"] = self.oauth2_token.as_header()
+
+        # Changed refresh logic to handle dict tokens correctly.
+        # Original logic only refreshed if token was None or expired OAuth2Token.
+        # But now refresh if not OAuth2Token including dict or expired.
+
+
         if api:
-            if not self.oauth2_token or (
-                isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
+            if (
+                not isinstance(self.oauth2_token, OAuth2Token)
+                or self.oauth2_token.expired
             ):
                 self.refresh_oauth2()
 
-            if isinstance(self.oauth2_token, OAuth2Token):
-                headers["Authorization"] = self.oauth2_token.as_header()
+            headers["Authorization"] = self.oauth2_token.as_header()
+
+
 
         req = requests.Request(method=method, url=f"https://example.com{path}", headers=headers)
         prepared = self.session.prepare_request(req)

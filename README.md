@@ -62,3 +62,26 @@ Create `EXPLANATION.md` (max 250 words) containing:
 ## Submission
 
 - Submit a public GitHub repository URL containing your solution to the Google form link provided.
+
+
+
+
+
+
+##Updates
+
+How to run the tests locally,
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Linux/macOS
+.venv\Scripts\activate    # Windows
+
+pip install -r requirements.txt
+pytest -v
+```
+
+How to build and run tests with Docker.
+```bash
+docker build -t ai-assignment # to build it
+docker run --rm ai-assignment # to run the test
